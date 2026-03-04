@@ -1,0 +1,14 @@
+{
+  "name": "face-recognition-attendance",
+  "version": "1.0.0",
+  "scripts": {
+    "start": "concurrently \"npm run node-server\" \"npm run python-server\" \"npm run client\"",
+    "node-server": "node backend/server.js",
+    "python-server": "python python_backend/app.py",
+    "client": "cd frontend && npm run dev",
+    "install:all": "npm install && cd python_backend && pip install -r requirements.txt && cd ../frontend && npm install && cd ../backend && npm install"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1"
+  }
+}
